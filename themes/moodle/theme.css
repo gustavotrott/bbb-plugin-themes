@@ -120,7 +120,7 @@
 }
 
 /* ---- Sidebar: a white drawer with Moodle's gray borders ---- */
-:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary) {
   border-right: 1px solid var(--theme-line);
   box-sizing: border-box;
 }
@@ -188,12 +188,12 @@ button.bbb-connection-status-button > span.bbb-button__icon {
 }
 
 /* ---- Chat: own messages in the primary light tint ---- */
-.bbb-chat-message .chat-message-content {
+.bbb-chat-message .bbb-chat-message__bubble {
   background: var(--mds-gray-100) !important;
   border: 1px solid var(--mds-gray-200);
 }
 
-.bbb-chat-message--own .chat-message-content {
+.bbb-chat-message--own .bbb-chat-message__bubble {
   background: var(--mds-blue-50) !important;
   border-color: var(--mds-blue-100);
 }
@@ -265,6 +265,6 @@ button.bbb-connection-status-button > span.bbb-button__icon {
 }
 
 /* Second panel (multiFunctionalMode): the main panel already draws the edge between the two */
-:is(.bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+.bbb-sidebar-content-auxiliary {
   border-left: 0;
 }

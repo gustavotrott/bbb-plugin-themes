@@ -1,0 +1,285 @@
+/*
+ * Version for BigBlueButton 4.0.0 to 4.0.4, frozen from 0.6.0.
+ * New changes go to the files outside 4.0.0/ (4.0.5 or later), not here.
+ *
+ * 4.0.1 added the static `bbb-*` classes (bigbluebutton/bigbluebutton#26193).
+ * So the same rules work on 4.0.0, each class is written as
+ * `:is(.bbb-x, :where(<what 4.0.0 has>):nth-child(n))`: the data-test, id or
+ * structure 4.0.0 already had, with the same weight as the class. What 4.0.0
+ * cannot tell apart (your own chat messages, the speaking avatar, the unread
+ * dot, the presenter badge and whether the meeting is being recorded) only
+ * shows from 4.0.1 on.
+ *
+ * Elements that only got a class in 4.0.5 (bigbluebutton/bigbluebutton#26415)
+ * are reached by data-test and structure here. The pinned message is left
+ * with the client's own look: the structural selector it needed made the
+ * browser restyle large subtrees on every change, freezing the whiteboard.
+ */
+
+/*
+ * Dark panels for the dark themes. The client draws its panels, menus and
+ * modals in fixed light colors (styled-components, not CSS variables), and its
+ * own dark mode left the screen blank on the test server, so this file repaints
+ * them from the theme palette: --theme-panel, --theme-text, --theme-muted,
+ * --theme-line, --theme-soft, --theme-hover...
+ */
+
+/* ---- Sidebar panel: text ---- */
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]),
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) :is(span, p, div, label, h1, h2, h3, h4, li, strong, em, small, a, legend, th, td):not(:is(.bbb-avatar, :where([data-test="moderatorAvatar"], [data-test="viewerAvatar"]):nth-child(n)), :is(.bbb-avatar, :where([data-test="moderatorAvatar"], [data-test="viewerAvatar"]):nth-child(n)) *, :is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n)), :is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n)) *) {
+  color: var(--theme-text) !important;
+}
+
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) i:not(:is(.bbb-avatar, :where([data-test="moderatorAvatar"], [data-test="viewerAvatar"]):nth-child(n)) *, :is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n)) *),
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) [data-test="userNameSubs"],
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) [data-test="userNameSubs"] *,
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) [data-test="typingIndicator"],
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) [data-test="typingIndicator"] * {
+  color: var(--theme-muted) !important;
+}
+
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) hr {
+  border-color: var(--theme-line) !important;
+  background: var(--theme-line) !important;
+}
+
+/* ---- Sidebar panel: surfaces ---- */
+
+/*
+ * Every box in the panel goes transparent, so the panel color shows through:
+ * the client paints footers, list rows and its "scroll shadows" (white
+ * gradients) in fixed light colors. No !important, so the explicit surfaces
+ * below (bubbles, fields, buttons) still win. Avatars keep their colors.
+ */
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) div:not(:is(.bbb-avatar, :where([data-test="moderatorAvatar"], [data-test="viewerAvatar"]):nth-child(n)), :is(.bbb-avatar, :where([data-test="moderatorAvatar"], [data-test="viewerAvatar"]):nth-child(n)) *, #chat-list, [data-test="raisedHandRank"]) {
+  background-color: transparent;
+  background-image: none;
+}
+
+:is(:is(.bbb-sidebar-content, :where(#layout > div:has(> [data-test="sidebarContentMain"])):nth-child(n)), .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])),
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]),
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) > div,
+:is(.bbb-chat-form, :where(form:has(#message-input)):nth-child(n)) {
+  background-color: var(--theme-panel) !important;
+}
+
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) .chat-message-content {
+  background-color: var(--theme-soft) !important;
+}
+
+/* The bubble has inner boxes with their own light background */
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) .chat-message-content :is(div, p, span) {
+  background-color: transparent !important;
+}
+
+.bbb-chat-message--own .chat-message-content {
+  background-color: var(--theme-own-bubble, var(--theme-hover-strong)) !important;
+}
+
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) :is(input, textarea, select),
+:is(.bbb-user-list__search, :where([data-test="userListPanel"] div:has(> input)):nth-child(n)) {
+  background-color: var(--theme-input) !important;
+  border-color: var(--theme-input-border) !important;
+  color: var(--theme-text) !important;
+}
+
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) button:not(:is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n))):not([data-test="sendMessageButton"]):not(:is([data-test="saveSettingsButton"], [data-test="startPoll"], [data-test="confirmEndMeeting"], [data-test="confirmButton"], button:has(+ [data-test="saveSettingsButton"]), [data-test="cancelPollCreation"], [data-test="cancelButton"])) {
+  background-color: var(--theme-input) !important;
+  border-color: var(--theme-input-border) !important;
+  color: var(--theme-text) !important;
+}
+
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) button:not(:is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n))):not([data-test="sendMessageButton"]):not(:is([data-test="saveSettingsButton"], [data-test="startPoll"], [data-test="confirmEndMeeting"], [data-test="confirmButton"], button:has(+ [data-test="saveSettingsButton"]), [data-test="cancelPollCreation"], [data-test="cancelButton"])):hover {
+  background-color: var(--theme-hover-strong) !important;
+}
+
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) button:disabled:not(:is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n))) {
+  opacity: .5;
+}
+
+/* Poll panel: the blue info box and the selected tab */
+:is(.bbb-sidebar-content--poll, .bbb-sidebar-content-auxiliary--poll) [role="tablist"],
+:is(.bbb-sidebar-content--poll, .bbb-sidebar-content-auxiliary--poll) div:has(> button[aria-selected]) {
+  background-color: var(--theme-input) !important;
+  border-color: var(--theme-input-border) !important;
+}
+
+:is(.bbb-sidebar-content--poll, .bbb-sidebar-content-auxiliary--poll) div:has(> p):not(:has(button)) {
+  background-color: var(--theme-soft) !important;
+  border-color: var(--theme-line) !important;
+}
+
+/* ---- Menus (user options, audio, options...) ---- */
+.MuiPaper-root.MuiMenu-paper,
+.MuiPaper-root.MuiPopover-paper,
+[role="menu"] {
+  background-color: var(--theme-panel-raised, var(--theme-panel)) !important;
+  color: var(--theme-text) !important;
+}
+
+.MuiPaper-root.MuiMenu-paper {
+  border: 1px solid var(--theme-line);
+}
+
+[role="menu"] :is(li, span, p, div, i, label),
+[role="menuitem"] {
+  color: var(--theme-text) !important;
+}
+
+[role="menu"] [role="menuitem"]:hover,
+[role="menu"] [role="menuitem"]:focus,
+[role="menu"] li.Mui-focusVisible {
+  background-color: var(--theme-hover-strong) !important;
+}
+
+[role="menu"] .Mui-selected,
+[role="menu"] [aria-selected="true"],
+[role="menu"] [aria-checked="true"] {
+  background-color: var(--theme-hover-strong) !important;
+}
+
+[role="menu"] .Mui-selected *,
+[role="menu"] [aria-checked="true"] * {
+  color: var(--theme-text) !important;
+  opacity: 1 !important;
+}
+
+[role="menu"] hr,
+[role="menu"] .MuiDivider-root {
+  border-color: var(--theme-line) !important;
+}
+
+/* ---- Modals (settings, leave, audio...) ---- */
+.ReactModal__Content {
+  background-color: var(--theme-panel-raised, var(--theme-panel)) !important;
+  color: var(--theme-text) !important;
+}
+
+.ReactModal__Content :is(div, header, section, footer, ul, li, form):not(:is(.bbb-avatar, :where([data-test="moderatorAvatar"], [data-test="viewerAvatar"]):nth-child(n)), :is(.bbb-avatar, :where([data-test="moderatorAvatar"], [data-test="viewerAvatar"]):nth-child(n)) *) {
+  background-color: transparent !important;
+}
+
+.ReactModal__Content :is(span, p, div, label, h1, h2, h3, h4, li, strong, small, a, legend, th, td):not(:is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n)), :is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n)) *) {
+  color: var(--theme-text) !important;
+}
+
+.ReactModal__Content hr {
+  border-color: var(--theme-line) !important;
+  background: var(--theme-line) !important;
+}
+
+.ReactModal__Content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
+  background-color: var(--theme-input) !important;
+  border-color: var(--theme-input-border) !important;
+  color: var(--theme-text) !important;
+}
+
+.ReactModal__Content select option {
+  background-color: var(--theme-panel);
+  color: var(--theme-text);
+}
+
+.ReactModal__Content button:not(:is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n))):not([data-test="closeModal"]):not(:is([data-test="saveSettingsButton"], [data-test="startPoll"], [data-test="confirmEndMeeting"], [data-test="confirmButton"], button:has(+ [data-test="saveSettingsButton"]), [data-test="cancelPollCreation"], [data-test="cancelButton"])) {
+  background-color: var(--theme-input) !important;
+  border-color: var(--theme-input-border) !important;
+  color: var(--theme-text) !important;
+}
+
+.ReactModal__Content [data-test="closeModal"] {
+  background: transparent !important;
+  color: var(--theme-muted) !important;
+}
+
+.ReactModal__Content [data-test="closeModal"] svg {
+  filter: invert(.85);
+}
+
+.MuiSwitch-track {
+  background-color: var(--theme-muted) !important;
+}
+
+/* ---- Notifications ---- */
+.Toastify__toast {
+  background-color: var(--theme-panel-raised, var(--theme-panel)) !important;
+  color: var(--theme-text) !important;
+}
+
+.Toastify__toast * {
+  color: var(--theme-text) !important;
+}
+
+/* ---- Presentation toolbar (slide, zoom) ---- */
+:is(.bbb-presentation-toolbar, :where(#presentationToolbarWrapper):nth-child(n)) {
+  background-color: var(--theme-panel-raised, var(--theme-panel)) !important;
+  color: var(--theme-text) !important;
+}
+
+:is(.bbb-presentation-toolbar, :where(#presentationToolbarWrapper):nth-child(n)) :is(span, i, div, button, select) {
+  color: var(--theme-text) !important;
+}
+
+:is(.bbb-presentation-toolbar, :where(#presentationToolbarWrapper):nth-child(n)) button {
+  background-color: transparent !important;
+}
+
+/* Menus: the selected item and the section titles use these inline variables */
+[role="menu"] {
+  --color-off-white: var(--theme-hover-strong);
+  --color-gray-dark: var(--theme-text);
+  --color-success: var(--theme-talking);
+}
+
+/* Cancel buttons: outlined on the dark surface, not a white box */
+:is(button:has(+ [data-test="saveSettingsButton"]), [data-test="cancelPollCreation"], [data-test="cancelButton"]) {
+  background-color: transparent !important;
+}
+
+/* Disabled confirm buttons ("Start poll" before choosing a type) */
+:is([data-test="startPoll"], [data-test="saveSettingsButton"]):disabled {
+  background-color: var(--theme-soft) !important;
+  border-color: var(--theme-line) !important;
+  color: var(--theme-muted) !important;
+}
+
+:is([data-test="startPoll"], [data-test="saveSettingsButton"]):disabled * {
+  color: var(--theme-muted) !important;
+}
+
+/* ---- Media sharing panel (screen share, slides, video...) ---- */
+#mediaAreaDropUp {
+  background-color: var(--theme-panel-raised, var(--theme-panel)) !important;
+  color: var(--theme-text) !important;
+}
+
+/* Text and icons outside the option tiles, which keep the client's light tile */
+#mediaAreaDropUp :is(span, p, div, h2, label):not(button, button *, :is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n)) *),
+#mediaAreaDropUp > div > button svg,
+#mediaAreaDropUp > div > div > div > button:has(+ span) svg,
+#mediaAreaDropUp > div:nth-child(2) > div > div:first-child > div i {
+  color: var(--theme-text) !important;
+}
+
+#mediaAreaDropUp > div:nth-child(2) > div > div > button:first-child + div:last-child {
+  color: var(--theme-text) !important;
+}
+
+/* The share button while nothing is selected: not a white slab on the dark panel */
+#mediaAreaDropUp :is([data-test="sharePresentationButton"], [data-test="ShareExternalVideo"]):is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--theme-soft) !important;
+  color: var(--theme-muted) !important;
+}
+
+#mediaAreaDropUp :is([data-test="sharePresentationButton"], [data-test="ShareExternalVideo"]):is(:disabled, [aria-disabled="true"]) * {
+  color: var(--theme-muted) !important;
+}
+
+/* "Clear all reactions" stays a quiet text action, not a filled dark button */
+#layout :is(.bbb-user-list, :where([data-test="userListPanel"]):nth-child(n)) [data-test="clearAllReactions"] {
+  background-color: transparent !important;
+  color: var(--theme-muted) !important;
+}
+
+#layout :is(.bbb-user-list, :where([data-test="userListPanel"]):nth-child(n)) [data-test="clearAllReactions"]:hover {
+  background-color: var(--theme-hover) !important;
+  color: var(--theme-text) !important;
+}

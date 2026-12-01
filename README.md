@@ -13,7 +13,24 @@ They are pure CSS and share one base derived from [bbb-plugin-flat-theme](https:
 - **As a plugin** (`pluginManifests`), the default.
 - **As a plain stylesheet** (`customStyleUrl`): one static `theme.css` with the icons and backgrounds inlined, if you would rather not run a plugin. See [Use a theme as a custom style](#use-a-theme-as-a-custom-style-css-only).
 
-> **The plugins require BigBlueButton 4.0.1 or later** (the static `bbb-*` classes). For 4.0.0, use a theme as a [custom style](#use-a-theme-as-a-custom-style-css-only). Use one theme at a time.
+## Pick the version for your BigBlueButton
+
+Every theme comes in two versions. Check your BigBlueButton version (`sudo bbb-conf --check`, or `dpkg -l bbb-html5`) and use the matching columns. Use one theme at a time, and the plugin or the stylesheet, not both.
+
+| Theme | 4.0.5 or later: plugin manifest (`pluginManifests`) | 4.0.5 or later: stylesheet (`customStyleUrl`) | 4.0.0 to 4.0.4: plugin manifest | 4.0.0 to 4.0.4: stylesheet |
+|---|---|---|---|---|
+| Cozy | `https://gustavotrott.github.io/bbb-plugin-themes/cozy/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/cozy/theme.css` | `https://gustavotrott.github.io/bbb-plugin-themes/cozy/4.0.0/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/cozy/4.0.0/theme.css` |
+| Kids | `https://gustavotrott.github.io/bbb-plugin-themes/kids/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/kids/theme.css` | `https://gustavotrott.github.io/bbb-plugin-themes/kids/4.0.0/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/kids/4.0.0/theme.css` |
+| Light | `https://gustavotrott.github.io/bbb-plugin-themes/light/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/light/theme.css` | `https://gustavotrott.github.io/bbb-plugin-themes/light/4.0.0/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/light/4.0.0/theme.css` |
+| Midnight | `https://gustavotrott.github.io/bbb-plugin-themes/midnight/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/midnight/theme.css` | `https://gustavotrott.github.io/bbb-plugin-themes/midnight/4.0.0/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/midnight/4.0.0/theme.css` |
+| Synthwave | `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/theme.css` | `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/4.0.0/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/4.0.0/theme.css` |
+| Moodle | `https://gustavotrott.github.io/bbb-plugin-themes/moodle/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/moodle/theme.css` | `https://gustavotrott.github.io/bbb-plugin-themes/moodle/4.0.0/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/moodle/4.0.0/theme.css` |
+| School (K-12) | `https://gustavotrott.github.io/bbb-plugin-themes/school/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/school/theme.css` | `https://gustavotrott.github.io/bbb-plugin-themes/school/4.0.0/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-themes/school/4.0.0/theme.css` |
+
+- **4.0.5 or later** (`shared/` and `themes/`) styles the client only through its static `bbb-*` classes (`bbb-media-sharing__option`, `bbb-presentation-toolbar__prev`...), most of them added in 4.0.5 ([#26415](https://github.com/bigbluebutton/bigbluebutton/pull/26415)). It is the one that gets new changes.
+- **4.0.0 to 4.0.4** ([`4.0.0/`](4.0.0)) is the same themes frozen at 0.6.0. Where those versions have no class, it goes by `data-test` attributes, ids and the structure of the page. On 4.0.0 a few details do not show (the presenter badge in the user list, the color of your own chat messages, the ring on the avatar of whoever speaks, the unread dot on the icon bar and the recording state), and the pinned message keeps the client's own look on every version: the selector it needed made the whiteboard freeze.
+
+The `<theme>/4.0.1/` and `<theme>/4.0.3/` URLs of earlier versions of this README still work and serve the 4.0.0 to 4.0.4 version.
 
 <table>
 <tr><td width="50%"><a href="#cozy"><img src="themes/cozy/screenshot.jpg" alt="Cozy"><br><b>Cozy</b></a></td><td width="50%"><a href="#kids"><img src="themes/kids/screenshot.jpg" alt="Kids"><br><b>Kids</b></a></td></tr>
@@ -32,7 +49,7 @@ Every theme is hosted on GitHub Pages. Pass its manifest on the `create` call of
 pluginManifests=[{"url":"https://gustavotrott.github.io/bbb-plugin-themes/cozy/manifest.json"}]
 ```
 
-Replace `cozy` with `kids`, `light`, `midnight`, `synthwave`, `moodle` or `school`. You can try it from [API Mate](https://mconf.github.io/api-mate/) or your own integration (Moodle, Greenlight, Scalelite...).
+Replace `cozy` with `kids`, `light`, `midnight`, `synthwave`, `moodle` or `school`. On BigBlueButton 4.0.0 to 4.0.4, use `https://gustavotrott.github.io/bbb-plugin-themes/cozy/4.0.0/manifest.json` instead. You can try it from [API Mate](https://mconf.github.io/api-mate/) or your own integration (Moodle, Greenlight, Scalelite...).
 
 The BigBlueButton server reads the manifest when the meeting is created, so it must reach `github.io`. The participants' browsers load the theme from there too. If the server already has a theme in its own `pluginManifests`, both load in the meeting.
 
@@ -59,8 +76,13 @@ These steps install from the latest [release](https://github.com/gustavotrott/bb
 2. Add the manifest to `pluginManifests` in `/etc/bigbluebutton/bbb-web.properties`. If the line already lists other plugins, add the theme to the list and remove any other theme:
 
    ```properties
+   # BigBlueButton 4.0.5 or later
    pluginManifests=[{"url":"https://<your-server>/plugins/bbb-plugin-moodle-theme/manifest.json"}]
+   # BigBlueButton 4.0.0 to 4.0.4
+   pluginManifests=[{"url":"https://<your-server>/plugins/bbb-plugin-moodle-theme/4.0.0/manifest.json"}]
    ```
+
+   Each theme folder has both versions: the one for 4.0.5 or later at the top, the one for 4.0.0 to 4.0.4 in `4.0.0/`.
 
 3. Restart bbb-web:
 
@@ -70,23 +92,13 @@ These steps install from the latest [release](https://github.com/gustavotrott/bb
 
 Meetings created from then on use the theme. To update, run step 1 again. No restart is needed.
 
-You can skip the download and put the GitHub Pages manifest in `bbb-web.properties` instead. The theme then always follows the latest version on `main`.
+You can skip the download and put the GitHub Pages manifest for your version ([table above](#pick-the-version-for-your-bigbluebutton)) in `bbb-web.properties` instead. The theme then always follows `main`.
 
 ## Use a theme as a custom style (CSS only)
 
 The build also writes `dist/<theme>/theme.css`: the same theme as one static stylesheet, with the icons and backgrounds inlined as data URIs. The client adds it as a `<link rel="stylesheet">`, so nothing runs besides the CSS. Use the plugin or the stylesheet, not both, and only one theme at a time.
 
-Pick the stylesheet for your BigBlueButton version (here for `moodle`; swap in any theme):
-
-| BigBlueButton | Stylesheet |
-|---|---|
-| 4.0.3 or later (with [#26415](https://github.com/bigbluebutton/bigbluebutton/pull/26415)) | `https://gustavotrott.github.io/bbb-plugin-themes/moodle/4.0.3/theme.css` |
-| 4.0.1 and 4.0.2 | `https://gustavotrott.github.io/bbb-plugin-themes/moodle/4.0.1/theme.css` |
-| 4.0.0 | `https://gustavotrott.github.io/bbb-plugin-themes/moodle/4.0.0/theme.css` |
-
-`https://gustavotrott.github.io/bbb-plugin-themes/<theme>/theme.css` always follows the newest version on `main`. The release tarballs include the stylesheets next to the plugin.
-
-The 4.0.0 and 4.0.1 stylesheets are frozen in [`versions/`](versions): new changes only go to the newest version. The 4.0.0 ones reach the client through the `data-test` attributes and ids that 4.0.0 already had, so a few details need a newer client: the presenter badge in the user list, the color of your own chat messages, the ring on the avatar of whoever speaks and the unread dot on the icon bar. The themes themselves (the plugins) still need 4.0.1.
+Pick the stylesheet for your theme and version in the [table above](#pick-the-version-for-your-bigbluebutton). The release tarballs include both next to the plugins (`theme.css` and `4.0.0/theme.css`).
 
 **For one user**, pass it on the `join` call:
 
@@ -94,16 +106,18 @@ The 4.0.0 and 4.0.1 stylesheets are frozen in [`versions/`](versions): new chang
 userdata-bbb_custom_style_url=https://gustavotrott.github.io/bbb-plugin-themes/moodle/theme.css
 ```
 
+(on 4.0.0 to 4.0.4: `https://gustavotrott.github.io/bbb-plugin-themes/moodle/4.0.0/theme.css`)
+
 **For the whole server**, host it yourself (or use the GitHub Pages URL):
 
-1. Download the theme as in step 1 of [Install on your server](#install-on-your-server). The folder now holds `theme.css` (newest version) and `4.0.0/theme.css`, `4.0.1/theme.css` for older clients.
+1. Download the theme as in step 1 of [Install on your server](#install-on-your-server). The folder now holds `theme.css` (4.0.5 or later) and `4.0.0/theme.css` (4.0.0 to 4.0.4).
 
 2. Set `public.app.customStyleUrl` in `/etc/bigbluebutton/bbb-html5.yml`:
 
    ```yaml
    public:
      app:
-       customStyleUrl: https://<your-server>/plugins/bbb-plugin-moodle-theme/4.0.1/theme.css   # the folder for your version
+       customStyleUrl: https://<your-server>/plugins/bbb-plugin-moodle-theme/theme.css   # or .../4.0.0/theme.css on 4.0.0 to 4.0.4
    ```
 
 3. Restart BigBlueButton (`sudo bbb-conf --restart`). The client settings are stored per meeting by akka-apps, which only reads `bbb-html5.yml` on startup.
@@ -126,9 +140,9 @@ Beige, earthy tones, soft sage green and round corners: a warm, less institution
 
 **Best for:** Community and condo meetings, audiences that find "office" screens cold.
 
-Manifest: `https://gustavotrott.github.io/bbb-plugin-themes/cozy/manifest.json`
+4.0.5 or later: manifest `https://gustavotrott.github.io/bbb-plugin-themes/cozy/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/cozy/theme.css`
 
-Stylesheet: `https://gustavotrott.github.io/bbb-plugin-themes/cozy/<4.0.0|4.0.1|4.0.3>/theme.css`
+4.0.0 to 4.0.4: manifest `https://gustavotrott.github.io/bbb-plugin-themes/cozy/4.0.0/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/cozy/4.0.0/theme.css`
 
 ### Kids
 
@@ -144,9 +158,9 @@ Bright colors, chunky round buttons and a playful font, for classes with childre
 
 **Best for:** Preschool and the first school years (up to about 9).
 
-Manifest: `https://gustavotrott.github.io/bbb-plugin-themes/kids/manifest.json`
+4.0.5 or later: manifest `https://gustavotrott.github.io/bbb-plugin-themes/kids/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/kids/theme.css`
 
-Stylesheet: `https://gustavotrott.github.io/bbb-plugin-themes/kids/<4.0.0|4.0.1|4.0.3>/theme.css`
+4.0.0 to 4.0.4: manifest `https://gustavotrott.github.io/bbb-plugin-themes/kids/4.0.0/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/kids/4.0.0/theme.css`
 
 ### Light
 
@@ -161,9 +175,9 @@ An airy, corporate light layout with an indigo accent, like Microsoft Teams and 
 
 **Best for:** Companies and formal meetings, rooms with a projector or lots of light.
 
-Manifest: `https://gustavotrott.github.io/bbb-plugin-themes/light/manifest.json`
+4.0.5 or later: manifest `https://gustavotrott.github.io/bbb-plugin-themes/light/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/light/theme.css`
 
-Stylesheet: `https://gustavotrott.github.io/bbb-plugin-themes/light/<4.0.0|4.0.1|4.0.3>/theme.css`
+4.0.0 to 4.0.4: manifest `https://gustavotrott.github.io/bbb-plugin-themes/light/4.0.0/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/light/4.0.0/theme.css`
 
 ### Midnight
 
@@ -178,9 +192,9 @@ The whole client in dark mode, like Discord, Zoom and Slack at night.
 
 **Best for:** Evening meetings, people who prefer dark mode.
 
-Manifest: `https://gustavotrott.github.io/bbb-plugin-themes/midnight/manifest.json`
+4.0.5 or later: manifest `https://gustavotrott.github.io/bbb-plugin-themes/midnight/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/midnight/theme.css`
 
-Stylesheet: `https://gustavotrott.github.io/bbb-plugin-themes/midnight/<4.0.0|4.0.1|4.0.3>/theme.css`
+4.0.0 to 4.0.4: manifest `https://gustavotrott.github.io/bbb-plugin-themes/midnight/4.0.0/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/midnight/4.0.0/theme.css`
 
 ### Synthwave
 
@@ -195,9 +209,9 @@ An 80s sunset with a neon grid floor and pink/cyan glow (vaporwave / outrun), fo
 
 **Best for:** Events, parties, game nights and demos.
 
-Manifest: `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/manifest.json`
+4.0.5 or later: manifest `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/theme.css`
 
-Stylesheet: `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/<4.0.0|4.0.1|4.0.3>/theme.css`
+4.0.0 to 4.0.4: manifest `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/4.0.0/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/synthwave/4.0.0/theme.css`
 
 ### Moodle
 
@@ -214,9 +228,9 @@ The colours, type and shapes of the [Moodle Design System](https://design.moodle
 
 **Best for:** Rooms opened from a Moodle course.
 
-Manifest: `https://gustavotrott.github.io/bbb-plugin-themes/moodle/manifest.json`
+4.0.5 or later: manifest `https://gustavotrott.github.io/bbb-plugin-themes/moodle/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/moodle/theme.css`
 
-Stylesheet: `https://gustavotrott.github.io/bbb-plugin-themes/moodle/<4.0.0|4.0.1|4.0.3>/theme.css`
+4.0.0 to 4.0.4: manifest `https://gustavotrott.github.io/bbb-plugin-themes/moodle/4.0.0/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/moodle/4.0.0/theme.css`
 
 ### School (K-12)
 
@@ -232,21 +246,21 @@ Made for K-12 classes: legible and calm, with every tool in its own colour, frie
 
 **Best for:** Whole K-12 schools: children, teenagers and teachers on the same platform.
 
-Manifest: `https://gustavotrott.github.io/bbb-plugin-themes/school/manifest.json`
+4.0.5 or later: manifest `https://gustavotrott.github.io/bbb-plugin-themes/school/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/school/theme.css`
 
-Stylesheet: `https://gustavotrott.github.io/bbb-plugin-themes/school/<4.0.0|4.0.1|4.0.3>/theme.css`
+4.0.0 to 4.0.4: manifest `https://gustavotrott.github.io/bbb-plugin-themes/school/4.0.0/manifest.json`, stylesheet `https://gustavotrott.github.io/bbb-plugin-themes/school/4.0.0/theme.css`
 
 ## Build from source
 
 ```bash
 npm ci
-npm run build-bundle                                     # every theme, into dist/<theme>/
+npm run build-bundle                                     # every theme, both versions, into dist/<theme>/
 npx webpack --mode production --env themes=cozy,school   # only some plugins
 npm run build-css                                        # only the stylesheets
 node scripts/css.js cozy,school                          # only some stylesheets
 ```
 
-Each `dist/<theme>/` holds `<Library>.js`, `manifest.json`, `theme.css` and the frozen stylesheets for older versions, copied from `versions/<theme>/`. Copy it to `/var/www/bigbluebutton-default/assets/plugins/bbb-plugin-<theme>-theme/` and follow steps 2 and 3 above.
+Each `dist/<theme>/` holds `<Library>.js`, `manifest.json` and `theme.css` for 4.0.5 or later, and the same three in `4.0.0/` for 4.0.0 to 4.0.4. Copy it to `/var/www/bigbluebutton-default/assets/plugins/bbb-plugin-<theme>-theme/` and follow steps 2 and 3 above.
 
 ## Layout
 
@@ -258,7 +272,8 @@ Each `dist/<theme>/` holds `<Library>.js`, `manifest.json`, `theme.css` and the 
 | `shared/plugin.tsx` | Registers the plugin with the client |
 | `themes/<theme>/theme.css` | The theme: palette (`:root` variables) and its own look |
 | `themes/<theme>/scene.svg` | Background illustration (Cozy, Kids, Synthwave). Replace it with any image and rebuild |
-| `themes/<theme>/manifest.json` | Plugin manifest |
+| `themes/<theme>/manifest.json` | Plugin manifest (both versions use it) |
+| `4.0.0/` | The version for BigBlueButton 4.0.0 to 4.0.4, frozen at 0.6.0: `shared/` and `themes/<theme>/` as above |
 
 To make a new theme, copy a folder in `themes/`, change the library `name` in its `manifest.json`, and set the variables at the top of its `theme.css`.
 
@@ -266,7 +281,7 @@ To make a new theme, copy a folder in `themes/`, change the library `name` in it
 
 Every push to `main` publishes `dist/` (plugins and stylesheets) on GitHub Pages. Pushing a `v*` tag, with the same version as `package.json` and the manifests, builds the themes and attaches the tarballs to a GitHub release:
 
-- `bbb-plugin-<theme>-theme.tar.gz`, one per theme
+- `bbb-plugin-<theme>-theme.tar.gz`, one per theme (both versions)
 - `bbb-plugin-themes.tar.gz`, with all of them
 
 ## License

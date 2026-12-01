@@ -81,16 +81,16 @@ body {
 }
 
 /* Sidebar: rounded on the right, so it reads as a card lying on the table */
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]),
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) > div {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel),
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) > div {
   border-radius: 0 22px 22px 0 !important;
 }
 
-:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary) {
   background: transparent !important;
 }
 
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) {
   background: var(--theme-panel) !important;
   box-shadow: 4px 0 24px rgba(74, 59, 47, .08) !important;
 }
@@ -151,11 +151,11 @@ body {
 }
 
 /* Chat: own messages in sage, others in oat */
-.bbb-chat-message .chat-message-content {
+.bbb-chat-message .bbb-chat-message__bubble {
   background: var(--theme-soft) !important;
 }
 
-.bbb-chat-message--own .chat-message-content {
+.bbb-chat-message--own .bbb-chat-message__bubble {
   background: #E3EAD9 !important;
 }
 
@@ -201,6 +201,6 @@ button.bbb-connection-status-button.bbb-button--success > span.bbb-button__icon 
 }
 
 /* Second panel (multiFunctionalMode): the main panel already draws the edge between the two */
-:is(.bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+.bbb-sidebar-content-auxiliary {
   border-left: 0;
 }

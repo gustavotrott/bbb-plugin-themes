@@ -1,0 +1,172 @@
+/*
+ * Version for BigBlueButton 4.0.0 to 4.0.4, frozen from 0.6.0.
+ * New changes go to the files outside 4.0.0/ (4.0.5 or later), not here.
+ *
+ * 4.0.1 added the static `bbb-*` classes (bigbluebutton/bigbluebutton#26193).
+ * So the same rules work on 4.0.0, each class is written as
+ * `:is(.bbb-x, :where(<what 4.0.0 has>):nth-child(n))`: the data-test, id or
+ * structure 4.0.0 already had, with the same weight as the class. What 4.0.0
+ * cannot tell apart (your own chat messages, the speaking avatar, the unread
+ * dot, the presenter badge and whether the meeting is being recorded) only
+ * shows from 4.0.1 on.
+ *
+ * Elements that only got a class in 4.0.5 (bigbluebutton/bigbluebutton#26415)
+ * are reached by data-test and structure here. The pinned message is left
+ * with the client's own look: the structural selector it needed made the
+ * browser restyle large subtrees on every change, freezing the whiteboard.
+ */
+
+/*
+ * Light: an airy, corporate layout with an indigo accent, like Microsoft Teams
+ * and Zoom in light mode. White icon bar, light gray stage, crisp corners.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --theme-background: #F3F4F7;
+  --theme-stage-text: #1F2329;
+  --theme-tile: #fff;
+  --theme-tile-hover: #ECEDF7;
+  --theme-nav: #FFFFFF;
+  --theme-nav-active: #ECEBFA;
+  --theme-nav-icon: #5E6472;
+  --theme-nav-icon-active: #5B5FC7;
+  --theme-nav-hover: #F3F3FA;
+  --theme-nav-separator: #E6E8EE;
+  --theme-nav-marker: #5B5FC7;
+  --theme-primary: #5B5FC7;
+  --theme-primary-soft: rgba(91, 95, 199, .2);
+  --theme-on-primary: #fff;
+  --theme-danger: #C4314B;
+  --theme-moderator: #F2B200;
+  --theme-talking: #13A10E;
+  --theme-talking-soft: rgba(19, 161, 14, .22);
+  --theme-panel: #fff;
+  --theme-text: #1F2329;
+  --theme-muted: #7A808C;
+  --theme-line: #E6E8EE;
+  --theme-input: #F7F8FA;
+  --theme-input-border: #DADDE4;
+  --theme-hover: #F5F6FA;
+  --theme-hover-strong: #ECEEF4;
+  --theme-soft: #F3F4F7;
+  --theme-soft-text: #5E6472;
+  --theme-scroll: #CDD1DA;
+  --theme-badge-ring: #fff;
+  --theme-button-bg: #fff;
+  --theme-button-icon: #424854;
+  --theme-button-hover: #F0F1F8;
+  --theme-button-shadow: 0 0 0 1px #E1E4EA, 0 1px 2px rgba(16, 24, 40, .08);
+  --theme-shadow: 0 8px 24px rgba(16, 24, 40, .12);
+  --theme-font: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  --theme-radius: 8px;
+  --theme-radius-sm: 6px;
+  --theme-radius-bubble: 10px;
+  --theme-radius-modal: 12px;
+  --theme-nav-radius: 8px;
+  --theme-action-size: 40px;
+}
+
+/* Icon bar: white, with a hairline between it and the panel */
+:is(.bbb-navigation, :where(#layout > div:has(> [data-test="navigationSidebarContainer"])):nth-child(n)) {
+  border-right: 1px solid var(--theme-line);
+  box-sizing: border-box;
+}
+
+:is(.bbb-navigation__item--active, :where([data-test="navigationSidebarContainer"] [role="button"][aria-expanded="true"]):nth-child(n))::after {
+  right: auto;
+  left: calc((var(--theme-nav-button) - 100cqw) / 2);
+  border-radius: 0 3px 3px 0;
+  width: 3px;
+}
+
+[dir="rtl"] :is(.bbb-navigation__item--active, :where([data-test="navigationSidebarContainer"] [role="button"][aria-expanded="true"]):nth-child(n))::after {
+  left: auto;
+  right: calc((var(--theme-nav-button) - 100cqw) / 2);
+}
+
+/* The logo needs no tile on a white bar */
+:is(.bbb-navigation__logo, :where([data-test="brandingArea"]):nth-child(n)) img {
+  padding: 0;
+  background: transparent;
+}
+
+:is(.bbb-navigation__list, :where([data-test="navigationSidebarContainer"] > div):nth-child(n)) {
+  background-image: none !important;
+}
+
+/* Sidebar: separated by a line, not by color */
+:is(:is(.bbb-sidebar-content, :where(#layout > div:has(> [data-test="sidebarContentMain"])):nth-child(n)), .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+  border-right: 1px solid var(--theme-line);
+  box-sizing: border-box;
+}
+
+:is(.bbb-panel-header__title, :where([data-test="sidebarContentMain"] header h2):nth-child(n)) {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+}
+
+/* Stage cards: presentation and cameras on white with a soft shadow */
+:is(.bbb-presentation__content, :where([data-test="presentationContainer"] > div:nth-child(2)):nth-child(n)) {
+  box-shadow: 0 1px 3px rgba(16, 24, 40, .10), 0 0 0 1px #E6E8EE;
+}
+
+:is(.bbb-presentation-toolbar, :where(#presentationToolbarWrapper):nth-child(n)) {
+  background: #fff !important;
+  border-top: 1px solid var(--theme-line);
+}
+
+:is(.bbb-webcam, :where([data-test="webcamItem"], [data-test="webcamItemTalkingUser"]):nth-child(n)) {
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, .14);
+}
+
+:is(.bbb-webcam, :where([data-test="webcamItem"], [data-test="webcamItemTalkingUser"]):nth-child(n))::after {
+  border-radius: 8px !important;
+}
+
+:is(.bbb-webcam__name, :where([data-test="dropdownWebcamButton"]):nth-child(n)) {
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, .92) !important;
+  color: var(--theme-text) !important;
+  font-weight: 500;
+}
+
+:is(.bbb-webcam__name, :where([data-test="dropdownWebcamButton"]):nth-child(n)) * {
+  color: var(--theme-text) !important;
+}
+
+/* Top bar: dark icon on a light tile */
+:is(.bbb-options-button, :where([data-test="optionsButton"]):nth-child(n)) > :is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  box-shadow: var(--theme-button-shadow);
+  color: var(--theme-button-icon) !important;
+}
+
+:is(.bbb-talking-indicator__item, :where([data-test="talkingIndicator"] div:has(> [data-test="isTalking"], > [data-test="wasTalking"])):nth-child(n)) {
+  border-radius: 6px !important;
+}
+
+/* Chat: own messages tinted with the accent, like Teams */
+:is(.bbb-chat-message, :where(.chat-message-container):nth-child(n)) .chat-message-content {
+  background: var(--theme-soft) !important;
+}
+
+.bbb-chat-message--own .chat-message-content {
+  background: #E8EBFA !important;
+}
+
+/* Action bar: the active (primary) buttons in indigo, the leave button stays red */
+:is(.bbb-actions-bar, :where(#ActionsBar):nth-child(n)) :is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n)) > :is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  box-shadow: none !important;
+}
+
+.Toastify__toast {
+  border: 1px solid var(--theme-line);
+}
+
+/* Second panel (multiFunctionalMode): the main panel already draws the edge between the two */
+:is(.bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+  border-left: 0;
+}

@@ -1,0 +1,113 @@
+/*
+ * Version for BigBlueButton 4.0.0 to 4.0.4, frozen from 0.6.0.
+ * New changes go to the files outside 4.0.0/ (4.0.5 or later), not here.
+ *
+ * 4.0.1 added the static `bbb-*` classes (bigbluebutton/bigbluebutton#26193).
+ * So the same rules work on 4.0.0, each class is written as
+ * `:is(.bbb-x, :where(<what 4.0.0 has>):nth-child(n))`: the data-test, id or
+ * structure 4.0.0 already had, with the same weight as the class. What 4.0.0
+ * cannot tell apart (your own chat messages, the speaking avatar, the unread
+ * dot, the presenter badge and whether the meeting is being recorded) only
+ * shows from 4.0.1 on.
+ *
+ * Elements that only got a class in 4.0.5 (bigbluebutton/bigbluebutton#26415)
+ * are reached by data-test and structure here. The pinned message is left
+ * with the client's own look: the structural selector it needed made the
+ * browser restyle large subtrees on every change, freezing the whiteboard.
+ */
+
+/*
+ * Midnight: the whole client in dark mode, like Discord, Zoom and Slack at
+ * night. Neutral graphite surfaces, a calm blue accent, easy on the eyes in
+ * long evening meetings.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --theme-background: #0D0F12;
+  --theme-stage-text: #E6E8EB;
+  --theme-tile: #1E2127;
+  --theme-tile-hover: #2A2E36;
+  --theme-nav: #15171B;
+  --theme-nav-active: #262A32;
+  --theme-nav-icon: #A9B0BA;
+  --theme-nav-icon-active: #fff;
+  --theme-nav-hover: #1F2227;
+  --theme-nav-separator: #262A31;
+  --theme-nav-marker: #5B8CFF;
+  --theme-primary: #4C7DFF;
+  --theme-primary-soft: rgba(76, 125, 255, .28);
+  --theme-on-primary: #fff;
+  --theme-danger: #F2555A;
+  --theme-moderator: #F5B700;
+  --theme-talking: #3DD68C;
+  --theme-talking-soft: rgba(61, 214, 140, .28);
+  --theme-panel: #16181C;
+  --theme-panel-raised: #1D2025;
+  --theme-text: #E6E8EB;
+  --theme-muted: #8B929C;
+  --theme-line: #262A31;
+  --theme-input: #1E2127;
+  --theme-input-border: #30353D;
+  --theme-hover: #1D2025;
+  --theme-hover-strong: #262A31;
+  --theme-soft: #22252B;
+  --theme-soft-text: #A9B0BA;
+  --theme-own-bubble: #1F2B47;
+  --theme-scroll: #3A3F47;
+  --theme-badge-ring: #16181C;
+  --theme-button-bg: #23262D;
+  --theme-button-icon: #E6E8EB;
+  --theme-button-hover: #2E323A;
+  --theme-button-shadow: 0 0 0 1px #2E323A;
+  --theme-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  --theme-font: "Inter", system-ui, sans-serif;
+
+  --theme-radius: 10px;
+  --theme-radius-sm: 8px;
+  --theme-radius-bubble: 12px;
+  --theme-radius-modal: 14px;
+  --theme-nav-radius: 10px;
+}
+
+:is(.bbb-navigation, :where(#layout > div:has(> [data-test="navigationSidebarContainer"])):nth-child(n)) {
+  border-right: 1px solid var(--theme-line);
+  box-sizing: border-box;
+}
+
+:is(:is(.bbb-sidebar-content, :where(#layout > div:has(> [data-test="sidebarContentMain"])):nth-child(n)), .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+  border-right: 1px solid var(--theme-line);
+  box-sizing: border-box;
+}
+
+:is(.bbb-navigation__logo, :where([data-test="brandingArea"]):nth-child(n)) img {
+  background: #fff;
+}
+
+/* Cameras and presentation on the dark stage */
+:is(.bbb-webcam, :where([data-test="webcamItem"], [data-test="webcamItemTalkingUser"]):nth-child(n)) {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+:is(.bbb-webcam, :where([data-test="webcamItem"], [data-test="webcamItemTalkingUser"]):nth-child(n))::after {
+  border-radius: 12px !important;
+}
+
+:is(.bbb-presentation__content, :where([data-test="presentationContainer"] > div:nth-child(2)):nth-child(n)) {
+  box-shadow: 0 0 0 1px #23262D, 0 12px 40px rgba(0, 0, 0, .45);
+}
+
+/* Muted microphone: a red tile, readable on the dark buttons */
+:is(:is(.bbb-mute-toggle--muted, :where([data-test="unmuteMicButton"]):nth-child(n)), :is(.bbb-video-toggle--off, :where([data-test="joinVideo"]):nth-child(n))) > :is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  background: rgba(242, 85, 90, .14) !important;
+}
+
+:is(.bbb-actions-bar, :where(#ActionsBar):nth-child(n)) :is(.bbb-button--default, :where(button[color="default"]):nth-child(n)):hover > :is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  color: var(--theme-button-icon) !important;
+}
+
+/* Second panel (multiFunctionalMode): the main panel already draws the edge between the two */
+:is(.bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+  border-left: 0;
+}

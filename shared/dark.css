@@ -7,20 +7,20 @@
  */
 
 /* ---- Sidebar panel: text ---- */
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]),
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) :is(span, p, div, label, h1, h2, h3, h4, li, strong, em, small, a, legend, th, td):not(.bbb-avatar, .bbb-avatar *, .bbb-button--primary, .bbb-button--primary *) {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel),
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) :is(span, p, div, label, h1, h2, h3, h4, li, strong, em, small, a, legend, th, td):not(.bbb-avatar, .bbb-avatar *, .bbb-button--primary, .bbb-button--primary *) {
   color: var(--theme-text) !important;
 }
 
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) i:not(.bbb-avatar *, .bbb-button--primary *),
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) .bbb-user-list-item__subs,
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) .bbb-user-list-item__subs *,
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) .bbb-chat__typing,
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) .bbb-chat__typing * {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) i:not(.bbb-avatar *, .bbb-button--primary *),
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) .bbb-user-list-item__subs,
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) .bbb-user-list-item__subs *,
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) .bbb-chat__typing,
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) .bbb-chat__typing * {
   color: var(--theme-muted) !important;
 }
 
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) hr {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) hr {
   border-color: var(--theme-line) !important;
   background: var(--theme-line) !important;
 }
@@ -33,60 +33,60 @@
  * gradients) in fixed light colors. No !important, so the explicit surfaces
  * below (bubbles, fields, buttons) still win. Avatars keep their colors.
  */
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) div:not(.bbb-avatar, .bbb-avatar *, #chat-list, .bbb-raised-hands__rank) {
-  background-color: transparent;
-  background-image: none;
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) div:not(.bbb-avatar, .bbb-avatar *, .bbb-chat__list, .bbb-raised-hands__rank) {
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
-:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])),
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]),
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) > div,
+:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary),
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel),
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) > div,
 .bbb-chat-form {
   background-color: var(--theme-panel) !important;
 }
 
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) .chat-message-content {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) .bbb-chat-message__bubble {
   background-color: var(--theme-soft) !important;
 }
 
 /* The bubble has inner boxes with their own light background */
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) .chat-message-content :is(div, p, span) {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) .bbb-chat-message__bubble :is(div, p, span) {
   background-color: transparent !important;
 }
 
-.bbb-chat-message--own .chat-message-content {
+.bbb-chat-message--own .bbb-chat-message__bubble {
   background-color: var(--theme-own-bubble, var(--theme-hover-strong)) !important;
 }
 
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) :is(input, textarea, select),
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) :is(input, textarea, select),
 .bbb-user-list__search {
   background-color: var(--theme-input) !important;
   border-color: var(--theme-input-border) !important;
   color: var(--theme-text) !important;
 }
 
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) button:not(.bbb-button--primary):not(.bbb-chat-form__send):not(.bbb-action-button) {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) button:not(.bbb-button--primary):not(.bbb-chat-form__send):not(.bbb-action-button) {
   background-color: var(--theme-input) !important;
   border-color: var(--theme-input-border) !important;
   color: var(--theme-text) !important;
 }
 
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) button:not(.bbb-button--primary):not(.bbb-chat-form__send):not(.bbb-action-button):hover {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) button:not(.bbb-button--primary):not(.bbb-chat-form__send):not(.bbb-action-button):hover {
   background-color: var(--theme-hover-strong) !important;
 }
 
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) button:disabled:not(.bbb-button--primary) {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) button:disabled:not(.bbb-button--primary) {
   opacity: .5;
 }
 
 /* Poll panel: the blue info box and the selected tab */
 :is(.bbb-sidebar-content--poll, .bbb-sidebar-content-auxiliary--poll) [role="tablist"],
-:is(.bbb-sidebar-content--poll, .bbb-sidebar-content-auxiliary--poll) div:has(> button[aria-selected]) {
+:is(.bbb-sidebar-content--poll, .bbb-sidebar-content-auxiliary--poll) .bbb-poll__mode-selector {
   background-color: var(--theme-input) !important;
   border-color: var(--theme-input-border) !important;
 }
 
-:is(.bbb-sidebar-content--poll, .bbb-sidebar-content-auxiliary--poll) div:has(> p):not(:has(button)) {
+:is(.bbb-sidebar-content--poll, .bbb-sidebar-content-auxiliary--poll) .bbb-poll__info {
   background-color: var(--theme-soft) !important;
   border-color: var(--theme-line) !important;
 }
@@ -228,30 +228,30 @@
 }
 
 /* ---- Media sharing panel (screen share, slides, video...) ---- */
-#mediaAreaDropUp {
+.bbb-media-sharing {
   background-color: var(--theme-panel-raised, var(--theme-panel)) !important;
   color: var(--theme-text) !important;
 }
 
 /* Text and icons outside the option tiles, which keep the client's light tile */
-#mediaAreaDropUp :is(span, p, div, h2, label):not(button, button *, .bbb-button--primary *),
-#mediaAreaDropUp > div > button svg,
-#mediaAreaDropUp > div > div > div > button:has(+ span) svg,
-#mediaAreaDropUp > div:nth-child(2) > div > div:first-child > div i {
+.bbb-media-sharing :is(span, p, div, h2, label):not(button, button *, .bbb-button--primary *),
+.bbb-media-sharing__header > button svg,
+.bbb-media-sharing__subview-header > button svg,
+.bbb-media-sharing__subview-header > div i {
   color: var(--theme-text) !important;
 }
 
-#mediaAreaDropUp > div:nth-child(2) > div > div > button:first-child + div:last-child {
+.bbb-media-sharing__option-label {
   color: var(--theme-text) !important;
 }
 
 /* The share button while nothing is selected: not a white slab on the dark panel */
-#mediaAreaDropUp :is([data-test="sharePresentationButton"], [data-test="ShareExternalVideo"]):is(:disabled, [aria-disabled="true"]) {
+.bbb-media-sharing__footer button:is(:disabled, [aria-disabled="true"]) {
   background-color: var(--theme-soft) !important;
   color: var(--theme-muted) !important;
 }
 
-#mediaAreaDropUp :is([data-test="sharePresentationButton"], [data-test="ShareExternalVideo"]):is(:disabled, [aria-disabled="true"]) * {
+.bbb-media-sharing__footer button:is(:disabled, [aria-disabled="true"]) * {
   color: var(--theme-muted) !important;
 }
 

@@ -1,0 +1,295 @@
+/*
+ * Version for BigBlueButton 4.0.0 to 4.0.4, frozen from 0.6.0.
+ * New changes go to the files outside 4.0.0/ (4.0.5 or later), not here.
+ *
+ * 4.0.1 added the static `bbb-*` classes (bigbluebutton/bigbluebutton#26193).
+ * So the same rules work on 4.0.0, each class is written as
+ * `:is(.bbb-x, :where(<what 4.0.0 has>):nth-child(n))`: the data-test, id or
+ * structure 4.0.0 already had, with the same weight as the class. What 4.0.0
+ * cannot tell apart (your own chat messages, the speaking avatar, the unread
+ * dot, the presenter badge and whether the meeting is being recorded) only
+ * shows from 4.0.1 on.
+ *
+ * Elements that only got a class in 4.0.5 (bigbluebutton/bigbluebutton#26415)
+ * are reached by data-test and structure here. The pinned message is left
+ * with the client's own look: the structural selector it needed made the
+ * browser restyle large subtrees on every change, freezing the whiteboard.
+ */
+
+/*
+ * Synthwave: an 80s sunset, a neon grid floor and pink/cyan glow, the
+ * vaporwave/outrun look (Blade Runner, Tron, Far Cry Blood Dragon). For fun
+ * meetings, game nights and events, not for the condo board.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;600;700&display=swap");
+
+:root {
+  --sw-pink: #FF2E97;
+  --sw-cyan: #2DE2E6;
+  --sw-purple: #7B2FF7;
+  --sw-orange: #FF8A3D;
+  --sw-yellow: #FFD319;
+
+  --theme-background: #140726;
+  --theme-stage-text: #FFE3F4;
+  --theme-tile: rgba(255, 46, 151, .14);
+  --theme-tile-hover: rgba(255, 46, 151, .26);
+  --theme-nav: linear-gradient(180deg, #2A0B4A 0%, #3D0E5F 55%, #5A1166 100%);
+  --theme-nav-solid: #3D0E5F;
+  --theme-nav-active: rgba(255, 46, 151, .22);
+  --theme-nav-icon: #E8C7FF;
+  --theme-nav-icon-active: #fff;
+  --theme-nav-hover: rgba(255, 255, 255, .08);
+  --theme-nav-separator: rgba(255, 46, 151, .35);
+  --theme-nav-marker: var(--sw-cyan);
+  --theme-primary: #FF2E97;
+  --theme-primary-soft: rgba(255, 46, 151, .35);
+  --theme-on-primary: #fff;
+  --theme-danger: #FF4D6D;
+  --theme-moderator: #FFD319;
+  --theme-talking: #2DE2E6;
+  --theme-talking-soft: rgba(45, 226, 230, .45);
+  --theme-panel: #1B0A33;
+  --theme-panel-raised: #240E42;
+  --theme-text: #F6E6FF;
+  --theme-muted: #A88BC9;
+  --theme-line: #3A1A5E;
+  --theme-input: #250F45;
+  --theme-input-border: #4E2580;
+  --theme-hover: #26104A;
+  --theme-hover-strong: #321560;
+  --theme-soft: #2A1150;
+  --theme-soft-text: #D9B8FF;
+  --theme-own-bubble: #4A1250;
+  --theme-scroll: #5B2A8F;
+  --theme-badge-ring: #1B0A33;
+  --theme-button-bg: rgba(36, 14, 66, .85);
+  --theme-button-icon: #F6E6FF;
+  --theme-button-hover: rgba(255, 46, 151, .22);
+  --theme-button-shadow: 0 0 0 1px rgba(45, 226, 230, .55), 0 0 12px rgba(45, 226, 230, .25);
+  --theme-shadow: 0 0 0 1px rgba(255, 46, 151, .4), 0 10px 40px rgba(255, 46, 151, .25);
+  --theme-font: "Exo 2", system-ui, sans-serif;
+
+  --theme-radius: 6px;
+  --theme-radius-sm: 4px;
+  --theme-radius-bubble: 6px;
+  --theme-radius-modal: 8px;
+  --theme-nav-radius: 6px;
+}
+
+/* ---- The scene ---- */
+body,
+#layout > div:not([data-test]),
+:is(.bbb-navbar, :where(#Navbar):nth-child(n)),
+:is(.bbb-actions-bar, :where(#ActionsBar):nth-child(n)) {
+  background: transparent !important;
+}
+
+/* The scene (scene.svg): sunset sky, striped sun, wireframe mountains, palms
+   and the neon grid floor. Replace scene.svg with any image and rebuild to change it. */
+body {
+  background: url(../../../themes/synthwave/scene.svg) center 62% / cover no-repeat fixed, #140726 !important;
+}
+
+/* ---- Icon bar: neon gradient ---- */
+:is(.bbb-navigation, :where(#layout > div:has(> [data-test="navigationSidebarContainer"])):nth-child(n)),
+:is(.bbb-navigation__bar, :where([data-test="navigationSidebarContainer"]):nth-child(n)) {
+  background: var(--theme-nav) !important;
+}
+
+:is(.bbb-navigation, :where(#layout > div:has(> [data-test="navigationSidebarContainer"])):nth-child(n)) {
+  box-shadow: 1px 0 0 rgba(255, 46, 151, .5), 4px 0 24px rgba(255, 46, 151, .25);
+}
+
+:is(.bbb-navigation__list, :where([data-test="navigationSidebarContainer"] > div):nth-child(n)) {
+  background-image: none !important;
+}
+
+:is(.bbb-navigation__item--active, :where([data-test="navigationSidebarContainer"] [role="button"][aria-expanded="true"]):nth-child(n)) {
+  box-shadow: inset 0 0 0 1px rgba(255, 46, 151, .7), 0 0 14px rgba(255, 46, 151, .45);
+}
+
+:is(.bbb-navigation__item--active, :where([data-test="navigationSidebarContainer"] [role="button"][aria-expanded="true"]):nth-child(n)) i {
+  text-shadow: 0 0 8px var(--sw-pink);
+  filter: drop-shadow(0 0 4px var(--sw-pink));
+}
+
+:is(.bbb-navigation__item--active, :where([data-test="navigationSidebarContainer"] [role="button"][aria-expanded="true"]):nth-child(n))::after {
+  box-shadow: 0 0 10px var(--sw-cyan);
+}
+
+/* ---- Titles in chrome-like Orbitron ---- */
+:is(.bbb-panel-header__title, :where([data-test="sidebarContentMain"] header h2):nth-child(n)),
+:is(.bbb-navbar__title, :where(#presentationTitle):nth-child(n)),
+.ReactModal__Content > div:first-child > p {
+  font-family: "Orbitron", "Exo 2", sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: .06em;
+  text-transform: uppercase !important;
+}
+
+:is(.bbb-panel-header__title, :where([data-test="sidebarContentMain"] header h2):nth-child(n)) {
+  font-size: 1rem !important;
+  color: var(--sw-cyan) !important;
+  text-shadow: 0 0 10px rgba(45, 226, 230, .6);
+}
+
+:is(.bbb-navbar__title, :where(#presentationTitle):nth-child(n)),
+:is(.bbb-navbar__title, :where(#presentationTitle):nth-child(n)) * {
+  font-size: .95rem !important;
+  color: #FFE3F4 !important;
+  text-shadow: 0 0 8px var(--sw-pink), 0 0 20px rgba(255, 46, 151, .6);
+}
+
+/* ---- Sidebar: a dark glass panel with a neon edge ---- */
+:is(:is(.bbb-sidebar-content, :where(#layout > div:has(> [data-test="sidebarContentMain"])):nth-child(n)), .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])),
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]),
+:is(:is(.bbb-sidebar-content__panel, :where([data-test="sidebarContentMain"]):nth-child(n)), .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) > div {
+  background-color: rgba(27, 10, 51, .94) !important;
+}
+
+:is(:is(.bbb-sidebar-content, :where(#layout > div:has(> [data-test="sidebarContentMain"])):nth-child(n)), .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+  box-shadow: 1px 0 0 rgba(45, 226, 230, .45), 6px 0 30px rgba(45, 226, 230, .12);
+}
+
+:is(.bbb-panel-header, :where([data-test="sidebarContentMain"] header):nth-child(n)) {
+  border-bottom-color: rgba(255, 46, 151, .35) !important;
+}
+
+:is(.bbb-chat-message__name, :where(.chat-message-container div:has(> time) > div:first-child):nth-child(n)) {
+  color: var(--sw-pink) !important;
+}
+
+:is(.bbb-chat-message, :where(.chat-message-container):nth-child(n)) .chat-message-content {
+  border-left: 2px solid var(--sw-cyan);
+}
+
+.bbb-chat-message--own .chat-message-content {
+  border-left-color: var(--sw-pink);
+}
+
+#message-input:focus {
+  border-color: var(--sw-cyan) !important;
+  box-shadow: 0 0 0 1px var(--sw-cyan), 0 0 14px rgba(45, 226, 230, .4) !important;
+}
+
+#message-input {
+  caret-color: var(--sw-cyan);
+}
+
+/* ---- Action bar: neon outlines ---- */
+:is(.bbb-actions-bar, :where(#ActionsBar):nth-child(n)) :is(.bbb-button--primary, :where(button[color="primary"]):nth-child(n)) > :is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  background: linear-gradient(135deg, var(--sw-pink), var(--sw-purple)) !important;
+  box-shadow: 0 0 16px rgba(255, 46, 151, .7) !important;
+}
+
+:is(:is(.bbb-mute-toggle--muted, :where([data-test="unmuteMicButton"]):nth-child(n)), :is(.bbb-video-toggle--off, :where([data-test="joinVideo"]):nth-child(n))) > :is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  box-shadow: 0 0 0 1px rgba(255, 77, 109, .8), 0 0 12px rgba(255, 77, 109, .35) !important;
+}
+
+:is(.bbb-actions-bar, :where(#ActionsBar):nth-child(n)) :is(.bbb-button--default, :where(button[color="default"]):nth-child(n)):hover > :is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  color: #fff !important;
+}
+
+/* ---- Stage: cameras and slides with a glow ---- */
+:is(.bbb-webcam, :where([data-test="webcamItem"], [data-test="webcamItemTalkingUser"]):nth-child(n)) {
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(45, 226, 230, .6), 0 0 18px rgba(45, 226, 230, .3);
+}
+
+:is(.bbb-webcam--talking, :where([data-test="webcamItemTalkingUser"]):nth-child(n))::after {
+  border-color: var(--sw-cyan) !important;
+  box-shadow: inset 0 0 18px rgba(45, 226, 230, .5), 0 0 20px rgba(45, 226, 230, .6) !important;
+}
+
+:is(.bbb-webcam__name, :where([data-test="dropdownWebcamButton"]):nth-child(n)) {
+  background: rgba(20, 7, 38, .8) !important;
+  border: 1px solid rgba(255, 46, 151, .6);
+}
+
+:is(.bbb-presentation__content, :where([data-test="presentationContainer"] > div:nth-child(2)):nth-child(n)) {
+  box-shadow: 0 0 0 1px rgba(255, 46, 151, .7), 0 0 30px rgba(255, 46, 151, .35);
+}
+
+:is(.bbb-talking-indicator__item, :where([data-test="talkingIndicator"] div:has(> [data-test="isTalking"], > [data-test="wasTalking"])):nth-child(n)) {
+  background: rgba(45, 226, 230, .18) !important;
+  border: 1px solid var(--sw-cyan) !important;
+  box-shadow: 0 0 10px rgba(45, 226, 230, .5);
+  color: #fff !important;
+}
+
+/* Top bar: neon leave and connection buttons */
+:is(.bbb-leave-button, :where(div:has(> div > [data-test="leaveMeetingDropdown"])):nth-child(n)) button:is(.bbb-button--danger, :where(button[color="danger"]):nth-child(n)) {
+  background: transparent !important;
+  border: 1px solid var(--theme-danger) !important;
+  box-shadow: 0 0 12px rgba(255, 77, 109, .5);
+  color: var(--theme-danger) !important;
+}
+
+:is(.bbb-leave-button, :where(div:has(> div > [data-test="leaveMeetingDropdown"])):nth-child(n)) button:is(.bbb-button--danger, :where(button[color="danger"]):nth-child(n)) i {
+  color: var(--theme-danger) !important;
+}
+
+button:is(.bbb-connection-status-button, :where([data-test="connectionStatusButton"]):nth-child(n)):is(.bbb-button--success, :where(button[color="success"]):nth-child(n)) > span:is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  background: rgba(45, 226, 230, .15) !important;
+  box-shadow: inset 0 0 0 1px var(--sw-cyan), 0 0 10px rgba(45, 226, 230, .4) !important;
+}
+
+:is(.bbb-options-button, :where([data-test="optionsButton"]):nth-child(n)) > :is(.bbb-button__icon, :where(button[color] > span[color]):nth-child(n)) {
+  box-shadow: inset 0 0 0 1px rgba(255, 46, 151, .6) !important;
+}
+
+/* Avatars: neon rings */
+:is(.bbb-avatar, :where([data-test="moderatorAvatar"], [data-test="viewerAvatar"]):nth-child(n)) {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 0 10px rgba(255, 46, 151, .45);
+}
+
+.bbb-avatar--talking {
+  animation: sw-talk 1s ease-in-out infinite alternate !important;
+}
+
+@keyframes sw-talk {
+  from { box-shadow: 0 0 0 2px var(--sw-cyan), 0 0 6px var(--sw-cyan); }
+  to { box-shadow: 0 0 0 2px var(--sw-cyan), 0 0 18px var(--sw-cyan); }
+}
+
+/* Menus, modals, toasts: neon frames */
+.MuiPaper-root.MuiMenu-paper,
+.ReactModal__Content,
+.Toastify__toast {
+  border: 1px solid rgba(255, 46, 151, .55) !important;
+  box-shadow: 0 0 24px rgba(255, 46, 151, .3) !important;
+}
+
+.ReactModal__Content > div:first-child > p {
+  color: var(--sw-cyan) !important;
+  text-shadow: 0 0 10px rgba(45, 226, 230, .6);
+}
+
+.ReactModal__Overlay {
+  background-color: rgba(11, 2, 33, .7) !important;
+  backdrop-filter: blur(3px);
+}
+
+/* Scanlines over the whole stage, very faint, for the CRT feel */
+#layout::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bbb-avatar--talking {
+    animation: none !important;
+    box-shadow: 0 0 0 2px var(--sw-cyan), 0 0 12px var(--sw-cyan);
+  }
+}
+
+/* Second panel (multiFunctionalMode): the main panel already draws the edge between the two */
+:is(.bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+  border-left: 0;
+}

@@ -30,9 +30,12 @@ const cards = themes.map((theme) => {
   <div class="body">
     <h2>${esc(title)}</h2>
     <p>${esc(text)}</p>
+    <h3>BigBlueButton 4.0.5 or later</h3>
     <div class="url"><span>Plugin</span><code data-url="${theme}/manifest.json"></code><button type="button" data-url="${theme}/manifest.json">Copy</button></div>
     <div class="url"><span>CSS</span><code data-url="${theme}/theme.css"></code><button type="button" data-url="${theme}/theme.css">Copy</button></div>
-    <p class="versions">CSS for BigBlueButton <a href="${theme}/4.0.3/theme.css">4.0.3+</a> · <a href="${theme}/4.0.1/theme.css">4.0.1–4.0.2</a> · <a href="${theme}/4.0.0/theme.css">4.0.0</a></p>
+    <h3>BigBlueButton 4.0.0 to 4.0.4</h3>
+    <div class="url"><span>Plugin</span><code data-url="${theme}/4.0.0/manifest.json"></code><button type="button" data-url="${theme}/4.0.0/manifest.json">Copy</button></div>
+    <div class="url"><span>CSS</span><code data-url="${theme}/4.0.0/theme.css"></code><button type="button" data-url="${theme}/4.0.0/theme.css">Copy</button></div>
   </div>
 </article>`;
 }).join('\n');
@@ -59,7 +62,7 @@ h2 { margin: 0; font-size: 1.15rem; }
 p { margin: 0; color: var(--muted); font-size: .95rem; }
 .url { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
 .url span { flex: 0 0 3.2em; font-size: .78rem; color: var(--muted); }
-.versions { font-size: .8rem; }
+.body h3 { margin: 8px 0 0; font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 code { flex: 1; min-width: 0; font-size: .78rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; }
 button { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
 a { color: var(--accent); }
@@ -68,7 +71,7 @@ a { color: var(--accent); }
 <body>
 <main>
 <h1>BigBlueButton themes</h1>
-<p class="lead">Theme plugins for BigBlueButton 4.0.1 or later (v${pkg.version}). To try one, pass its manifest on the meeting's <code>create</code> call as <code>pluginManifests=[{"url":"&lt;manifest&gt;"}]</code>. Each theme is also a plain stylesheet for <code>customStyleUrl</code> (or <code>userdata-bbb_custom_style_url</code> on <code>join</code>). To install one on your server, see the <a href="https://github.com/gustavotrott/bbb-plugin-themes#install-on-your-server">README</a>.</p>
+<p class="lead">Theme plugins for BigBlueButton 4.0 (v${pkg.version}). Each theme comes in two versions: one for BigBlueButton 4.0.5 or later and one for 4.0.0 to 4.0.4. Check your version and copy the matching URL. To try one, pass its manifest on the meeting's <code>create</code> call as <code>pluginManifests=[{"url":"&lt;manifest&gt;"}]</code>. Each theme is also a plain stylesheet for <code>customStyleUrl</code> (or <code>userdata-bbb_custom_style_url</code> on <code>join</code>). To install one on your server, see the <a href="https://github.com/gustavotrott/bbb-plugin-themes#install-on-your-server">README</a>.</p>
 <div class="grid">
 ${cards}
 </div>

@@ -57,7 +57,7 @@
   box-sizing: border-box;
 }
 
-:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary) {
   border-right: 1px solid var(--theme-line);
   box-sizing: border-box;
 }
@@ -90,6 +90,6 @@
 }
 
 /* Second panel (multiFunctionalMode): the main panel already draws the edge between the two */
-:is(.bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+.bbb-sidebar-content-auxiliary {
   border-left: 0;
 }

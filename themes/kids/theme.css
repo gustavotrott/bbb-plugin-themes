@@ -209,16 +209,16 @@ body {
 }
 
 /* ---- Sidebar ---- */
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) {
   background: var(--theme-panel) !important;
 }
 
-.bbb-chat-message .chat-message-content {
+.bbb-chat-message .bbb-chat-message__bubble {
   background: #fff !important;
   border: 2px solid var(--theme-line);
 }
 
-.bbb-chat-message--own .chat-message-content {
+.bbb-chat-message--own .bbb-chat-message__bubble {
   background: #FFF1E2 !important;
   border-color: #FFD9B8;
 }
@@ -227,7 +227,7 @@ body {
   font-weight: 800 !important;
 }
 
-#message-input {
+.bbb-chat-form__textarea {
   border-width: 2px !important;
   border-radius: 18px !important;
 }

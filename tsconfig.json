@@ -10,7 +10,8 @@
   },
   "include": [
     "shared/**/*",
-    "themes/**/*"
+    "themes/**/*",
+    "4.0.0/**/*"
   ],
   "exclude": [
     "node_modules"

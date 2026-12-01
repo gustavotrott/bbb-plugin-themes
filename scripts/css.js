@@ -4,26 +4,20 @@
 // joined into one file, local images become data URIs and @import rules move
 // to the top.
 //
-//   node scripts/css.js [cozy,kids]    dist/<theme>/theme.css, for the newest BigBlueButton,
-//                                      plus the frozen stylesheets for older versions,
-//                                      copied as they are from versions/<theme>/<version>/
-//   node scripts/css.js --root <dir> --version 4.0.3
-//                                      builds the checkout in <dir> (another branch) into
-//                                      dist/<theme>/4.0.3/theme.css
+//   node scripts/css.js [cozy,kids]
+//     dist/<theme>/theme.css        from themes/<theme>/, for BigBlueButton 4.0.5 or later
+//     dist/<theme>/4.0.0/theme.css  from 4.0.0/themes/<theme>/, for 4.0.0 to 4.0.4
+//
+// dist/<theme>/4.0.1/ and 4.0.3/ are copies of dist/<theme>/4.0.0/, so the URLs
+// older versions of the README gave keep working.
 const fs = require('fs');
 const path = require('path');
 
 const repo = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
-const opt = (name) => {
-  const i = args.indexOf(name);
-  return i >= 0 ? args.splice(i, 2)[1] : undefined;
-};
-const root = path.resolve(opt('--root') || repo);
-const version = opt('--version');
 const pkg = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'));
-const all = fs.readdirSync(path.join(root, 'themes'))
-  .filter((t) => fs.existsSync(path.join(root, 'themes', t, 'manifest.json')));
+const all = fs.readdirSync(path.join(repo, 'themes'))
+  .filter((t) => fs.existsSync(path.join(repo, 'themes', t, 'manifest.json')));
 const themes = args[0] ? args[0].split(',') : all;
 
 const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
@@ -38,7 +32,7 @@ function inline(file) {
   });
 }
 
-function build(theme) {
+function build(theme, root) {
   const dir = path.join(root, 'themes', theme);
   const sheets = [...fs.readFileSync(path.join(dir, 'index.tsx'), 'utf8').matchAll(/^import '([^']+\.css)';/gm)]
     .map((m) => path.resolve(dir, m[1]));
@@ -57,17 +51,11 @@ function write(file, css) {
 }
 
 themes.forEach((theme) => {
-  const css = build(theme);
   const out = path.join(repo, 'dist', theme);
-  if (version) {
-    write(path.join(out, version, 'theme.css'), css(version));
-    return;
+  write(path.join(out, 'theme.css'), build(theme, repo)('4.0.5 or later'));
+  write(path.join(out, '4.0.0', 'theme.css'), build(theme, path.join(repo, '4.0.0'))('4.0.0 to 4.0.4'));
+  for (const alias of ['4.0.1', '4.0.3']) {
+    fs.cpSync(path.join(out, '4.0.0'), path.join(out, alias), { recursive: true });
   }
-  write(path.join(out, 'theme.css'), css('4.0.1 or later'));
-  // Older client versions: stylesheets frozen when that version was current
-  const frozen = path.join(repo, 'versions', theme);
-  if (fs.existsSync(frozen)) {
-    fs.cpSync(frozen, out, { recursive: true });
-    console.log(`dist/${theme}/: ${fs.readdirSync(frozen).join(', ')} (frozen)`);
-  }
+  console.log(`dist/${theme}/4.0.1/, 4.0.3/: copies of 4.0.0/`);
 });

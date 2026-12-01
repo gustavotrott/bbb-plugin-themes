@@ -79,7 +79,7 @@
 }
 
 /* Sidebar: separated by a line, not by color */
-:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+:is(.bbb-sidebar-content, .bbb-sidebar-content-auxiliary) {
   border-right: 1px solid var(--theme-line);
   box-sizing: border-box;
 }
@@ -131,11 +131,11 @@
 }
 
 /* Chat: own messages tinted with the accent, like Teams */
-.bbb-chat-message .chat-message-content {
+.bbb-chat-message .bbb-chat-message__bubble {
   background: var(--theme-soft) !important;
 }
 
-.bbb-chat-message--own .chat-message-content {
+.bbb-chat-message--own .bbb-chat-message__bubble {
   background: #E8EBFA !important;
 }
 
@@ -149,6 +149,6 @@
 }
 
 /* Second panel (multiFunctionalMode): the main panel already draws the edge between the two */
-:is(.bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+.bbb-sidebar-content-auxiliary {
   border-left: 0;
 }
