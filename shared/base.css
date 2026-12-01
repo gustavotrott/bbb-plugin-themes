@@ -361,6 +361,17 @@ body,
 }
 
 /*
+ * The chat sits in a wrapper with no class that the client paints white,
+ * between the panel and the message list. With a panel color other than
+ * white it showed as a white list and a white strip above the message field
+ * (the list and the field are 14px apart, twice: an empty reply bar sits
+ * between them). It now shows the panel color.
+ */
+.bbb-sidebar-content__panel > div:has(> .bbb-chat) {
+  background-color: transparent !important;
+}
+
+/*
  * Second panel (multiFunctionalMode): the client draws it as a floating card,
  * with a margin above, below and on the right and rounded corners, beside the
  * flush main panel. Here it is flush and full height too, with a line between
